@@ -1,0 +1,136 @@
+
+/* Conteneur principal */
+.register-container {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+  padding: 40px 50px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.register-container h2 {
+  margin-bottom: 30px;
+  font-size: 1.8rem;
+  color: #2c3e50;
+  font-weight: 700;
+  
+}
+
+/* Champs du formulaire */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #4a6fa5;
+  background: rgba(74, 111, 165, 0.05);
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #2bbbad;
+  background: rgba(43, 187, 173, 0.1);
+}
+
+/* Bouton */
+.btn {
+  background: linear-gradient(135deg, #4a6fa5, #2bbbad);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #2bbbad, #4a6fa5);
+  transform: translateY(-2px);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Messages d’erreur */
+.error {
+  color: #e74c3c;
+  font-size: 0.9rem;
+  margin-top: 5px;
+  text-align: left;
+}
+
+.server-error {
+  text-align: center;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+/* Lien vers la connexion */
+.login-link {
+  margin-top: 20px;
+  font-size: 0.95rem;
+  color: #2c3e50;
+}
+
+.login-link a {
+  color: #4a6fa5;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.login-link a:hover {
+  color: #2bbbad;
+}
+
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  min-width: 250px;
+
+  background-color: #ff4d4d;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+
+  font-size: 15px;
+  animation: fadeInOut 3s ease-in-out forwards;
+  z-index: 2000;
+}
+
+/* Animation */
+@keyframes fadeInOut {
+  0%   { opacity: 0; transform: translateY(-10px); }
+  10%  { opacity: 1; transform: translateY(0); }
+  90%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}

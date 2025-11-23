@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Planner - Planifiez votre voyage parfait</title>
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section with Background */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #4a6fa5;
+        }
+
+        .welcome-section h2 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        /* Stats Cards */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #4a6fa5;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            color: #2c3e50;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4a6fa5;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .btn {
+          
+            background-color: #4a6fa5;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(74, 111, 165, 0.3);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #3a5a8c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(74, 111, 165, 0.4);
+        }
+
+        /* Inspiration Section */
+        .inspiration {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .inspiration h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .destination-image {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .inspiration p {
+            font-size: 1.2rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 40px 20px;
+            }
+            
+            .hero-section h2 {
+                font-size: 2rem;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h2>Explorez le monde avec Travel Planner</h2>
+            <p>Découvrez des destinations incroyables, planifiez votre itinéraire parfait et créez des souvenirs inoubliables. Notre plateforme vous guide à chaque étape de votre aventure.</p>
+        </div>
+
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h2>Bienvenue, Voyageur 🎉</h2>
+            <p>Prêt à planifier votre prochain voyage ? Notre équipe d'experts a rassemblé les meilleures destinations et conseils pour vous aider à créer l'expérience de voyage parfaite.</p>
+        </div>
+
+        <!-- Statistiques rapides -->
+        <div class="stats-cards">
+            <div class="card">
+                <h3>🌍 Destinations favorites</h3>
+                <p>{{ favoriteCount }}</p>
+            </div>
+            <div class="card">
+                <h3>🧳 Voyages récents</h3>
+                <p>{{ recentTripsCount }}</p>
+            </div>
+            <div class="card">
+                <h3>💰 Budget estimé</h3>
+                <p>${{ totalEstimatedCost }}</p>
+            </div>
+        </div>
+
+        <!-- Accès rapide -->
+        <div *ngIf="isLoggedIn" class="quick-actions">
+            <a routerLink="/destinations" class="btn">🔍 Rechercher une destination</a>
+            <a routerLink="/favoris" class="btn">⭐ Voir vos favoris</a>
+        </div>
+
+        <!-- Inspiration du jour -->
+        <div class="inspiration">
+            <h3>💡 Destination du jour</h3>
+            <img src="https://images.unsplash.com/photo-1533050487297-09b450131914?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" 
+                 alt="Santorini, Grèce" class="destination-image" />
+            <p>Santorini, Grèce - Îles grecques</p>
+        </div>
+    </div>
+
+    <script>
+        // Example data - in a real app this would come from your backend
+        const userData = {
+            userName: "Jean Dupont",
+            favoriteCount: 12,
+            recentTripsCount: 5,
+            totalEstimatedCost: 2450,
+            dailyDestination: {
+                name: "Santorini",
+                region: "Îles grecques",
+                imageUrl: "https://images.unsplash.com/photo-1533050487297-09b450131914?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            }
+        };
+
+        // In a real Angular app, these would be bound to your component properties
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update welcome message
+            document.querySelector('.welcome-section h2').textContent = `Bienvenue, ${userData.userName} 🎉`;
+            
+            // Update stats
+            document.querySelectorAll('.card p')[0].textContent = userData.favoriteCount;
+            document.querySelectorAll('.card p')[1].textContent = userData.recentTripsCount;
+            document.querySelectorAll('.card p')[2].textContent = `$${userData.totalEstimatedCost}`;
+            
+            // Update daily destination
+            document.querySelector('.inspiration p').textContent = 
+                `${userData.dailyDestination.name} - ${userData.dailyDestination.region}`;
+        });
+    </script>
+</body>
+</html>

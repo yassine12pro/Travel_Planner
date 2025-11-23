@@ -1,0 +1,20 @@
+<div class="container mt-4">
+  <h2 class="text-center">Mes destinations favoris</h2>
+
+  <div *ngIf="favoris.length === 0" class="text-center mt-4">
+    <p>Aucune destination favorite trouvée.</p>
+  </div>
+
+  <div class="cards-container">
+    <div class="card" *ngFor="let fav of favoris">
+      <img [src]="fav.imageUrl" alt="Image destination" class="card-img">
+      <div class="card-body">
+        <h3>{{ fav.destinationNom }}</h3>
+        <p>{{ fav.destinationPays }}</p>
+      </div>
+      <button class="delete-btn" (click)="deleteFavori(fav.id)">
+      🗑️
+      </button>
+    </div>
+  </div>
+</div>

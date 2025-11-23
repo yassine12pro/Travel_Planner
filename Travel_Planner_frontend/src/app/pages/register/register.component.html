@@ -1,0 +1,48 @@
+<div class="register-container">
+  <h2>📝 Inscription</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>Nom</label>
+      <input type="text" formControlName="nom" placeholder="Entrez votre nom" />
+      <div *ngIf="form.get('nom')?.touched && form.get('nom')?.invalid" class="error">
+        Le nom est requis
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" formControlName="email" placeholder="Entrez votre email" />
+      <div *ngIf="form.get('email')?.touched && form.get('email')?.errors?.['required']" class="error">
+        Email requis
+      </div>
+      <div *ngIf="form.get('email')?.touched && form.get('email')?.errors?.['email']" class="error">
+        Email invalide
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Mot de passe</label>
+      <input type="password" formControlName="motDePasse" placeholder="Créez un mot de passe" />
+      <div *ngIf="form.get('motDePasse')?.touched && form.get('motDePasse')?.invalid" class="error">
+        Minimum 6 caractères
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="form.invalid" class="btn">S'inscrire</button>
+
+    <div *ngIf="serverError" class="error server-error">
+      {{ serverError }}
+    </div>
+  </form>
+
+  <p class="login-link">
+    Déjà un compte ?
+    <a routerLink="/login">Se connecter</a>
+  </p>
+
+  <div class="toast" *ngIf="toastMessage">
+  {{ toastMessage }}
+</div>
+
+</div>

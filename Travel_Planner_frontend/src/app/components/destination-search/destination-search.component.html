@@ -1,0 +1,101 @@
+<div class="destinations-container">
+  <h2>🌍 Choisissez votre destination</h2>
+
+  <div class="select-box">
+    <select [(ngModel)]="selectedCountry" (change)="onCountrySelect()">
+      <option value="" disabled selected>-- Sélectionnez un pays --</option>
+      <option *ngFor="let c of countries" [value]="c.name.common">
+        {{ c.name.common }}
+      </option>
+    </select>
+  </div>
+
+  <!-- Erreur -->
+  <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+
+  <!-- Détails du pays -->
+  <div *ngIf="countryDetails" class="country-card" (click)="selectCountry(countryDetails)">
+    <img [src]="countryDetails.flags?.png" alt="{{ countryDetails.name.common }}" />
+    <h3>{{ countryDetails.name.common }}</h3>
+    <p>🏙️ Capitale : {{ countryDetails.capital?.[0] }}</p>
+    <p>🌎 Région : {{ countryDetails.region }}</p>
+    <p>👥 Population : {{ countryDetails.population | number }}</p>
+  </div>
+
+  <!-- Météo -->
+  <div *ngIf="weather" class="weather card">
+    <h3>☀️ Météo à {{ weather.name }}</h3>
+    <p>🌡️ Température : {{ weather.main.temp }}°C</p>
+    <p>🌧️ Conditions : {{ weather.weather[0].description }}</p>
+    <p>💧 Humidité : {{ weather.main.humidity }}%</p>
+    <p>🌬️ Vent : {{ weather.wind.speed }} m/s</p>
+  </div>
+
+  <!-- Bouton Ajouter aux favoris -->
+<div *ngIf="countryDetails" class="add-favori-btn">
+  <button class="btn" (click)="addToFavoris(countryDetails)">
+    ➕ Ajouter aux favoris
+  </button>
+</div>
+
+<!-- Bouton calculer coût estimé -->
+<div *ngIf="countryDetails">
+  <button class="btn" (click)="toggleCostForm()">
+    {{ showCostForm ? 'Annuler' : 'Calculer le coût estimé' }}
+  </button>
+</div>
+
+  <!-- Formulaire de calcul -->
+  <div *ngIf="showCostForm" class="cost-form card">
+    <h3>📝 Informations pour le calcul :</h3>
+    <form (ngSubmit)="calculateCost()" #costForm="ngForm">
+      <div class="form-group">
+        <label>Nombre de jours :</label>
+        <input type="number" [(ngModel)]="travelData.days" name="days" required min="1" />
+      </div>
+
+      <div class="form-group">
+        <label>Nombre de voyageurs :</label>
+        <input type="number" [(ngModel)]="travelData.people" name="people" required min="1" />
+      </div>
+
+      <div class="form-group">
+        <label>Type d’hébergement :</label>
+        <select [(ngModel)]="travelData.accommodation" name="accommodation" required>
+          <option value="budget">Budget</option>
+          <option value="standard">Standard</option>
+          <option value="luxury">Luxe</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Moyen de transport :</label>
+        <select [(ngModel)]="travelData.transport" name="transport" required>
+          <option value="bus">Bus</option>
+          <option value="train">Train</option>
+          <option value="plane">Avion</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Type de voyage :</label>
+        <select [(ngModel)]="travelData.travelType" name="travelType" required>
+          <option value="relax">Relax</option>
+          <option value="aventure">Aventure</option>
+          <option value="culture">Culture</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-submit">Calculer</button>
+    </form>
+  </div>
+
+  <!-- Résultat du coût estimé -->
+  <div *ngIf="estimatedCost !== null" class="estimated-cost card">
+    <h3>
+      💰 Coût estimé du voyage :
+      {{ estimatedCost | currency:'EUR':'symbol':'1.0-0' }}
+    </h3>
+    <p>Pour {{ travelData.people }} personne(s) sur {{ travelData.days }} jour(s).</p>
+  </div>
+</div>
